@@ -175,6 +175,15 @@ class MDRXDRSystem {
                 this.updateRiskCalculation();
             });
         });
+
+        // Alerts actions (acknowledge)
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-ack-alert]');
+            if (btn) {
+                const id = btn.getAttribute('data-ack-alert');
+                this.acknowledgeAlert(id);
+            }
+        });
     }
 
     switchModule(moduleId) {
