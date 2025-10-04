@@ -399,6 +399,56 @@ export default function Home() {
                 </div>
             </div>
         </div>
+        <div class="module" id="contact-tracing">
+            <div class="module-header">
+                <h2><i class="fas fa-project-diagram"></i> RFID Contact Tracing</h2>
+                <p class="module-subtitle">Inferred close contacts by ward</p>
+            </div>
+            <div class="hospital-status" id="contactNetwork">
+                <div class="alert-list" id="contactList"></div>
+            </div>
+        </div>
+
+        <div class="module" id="heat-map">
+            <div class="module-header">
+                <h2><i class="fas fa-map-marked-alt"></i> Hospital Heat Map</h2>
+                <p class="module-subtitle">Zone risk overview</p>
+            </div>
+            <div class="hospital-status">
+                <div class="zone-list" id="heatMapGrid"></div>
+            </div>
+        </div>
+
+        <div class="module" id="alerts">
+            <div class="module-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Alerts Center</h2>
+                <p class="module-subtitle">Acknowledge and track alerts</p>
+            </div>
+            <div class="recent-alerts">
+                <div class="alert-list" id="alertsList"></div>
+            </div>
+        </div>
+
+        <div class="module" id="hygiene">
+            <div class="module-header">
+                <h2><i class="fas fa-hands-wash"></i> Hand Hygiene Compliance</h2>
+                <p class="module-subtitle">Department compliance overview</p>
+            </div>
+            <div class="test-history">
+                <div class="history-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Department</th>
+                                <th>Compliance</th>
+                                <th>Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hygieneTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </main>
         `;
       }
