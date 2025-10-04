@@ -154,7 +154,10 @@ class MDRXDRSystem {
         // Navigation
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
-                this.switchModule(e.target.dataset.module);
+                const moduleId = e.currentTarget?.dataset?.module;
+                if (moduleId) {
+                    this.switchModule(moduleId);
+                }
             });
         });
 
@@ -175,17 +178,20 @@ class MDRXDRSystem {
     }
 
     switchModule(moduleId) {
+        if (!moduleId) return;
         // Update navigation
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.classList.remove('active');
         });
-        document.querySelector(`[data-module="${moduleId}"]`).classList.add('active');
+        const navBtn = document.querySelector(`[data-module="${moduleId}"]`);
+        if (navBtn) navBtn.classList.add('active');
 
         // Update modules
         document.querySelectorAll('.module').forEach(module => {
             module.classList.remove('active');
         });
-        document.getElementById(moduleId).classList.add('active');
+        const activeModule = document.getElementById(moduleId);
+        if (activeModule) activeModule.classList.add('active');
 
         this.currentModule = moduleId;
 
@@ -274,8 +280,8 @@ class MDRXDRSystem {
     }
 
     initDashboardCharts() {
-        const ctx = document.getElementById('riskDistributionChart');
-        if (!ctx) return;
+        const canvas = document.getElementById('riskDistributionChart');
+        if (!canvas || typeof window === 'undefined' || typeof window.Chart === 'undefined') return;
 
         // Count patients by risk level
         const riskCounts = {
@@ -285,7 +291,11 @@ class MDRXDRSystem {
             'Critical': this.patients.filter(p => p.riskLevel === 'Critical').length
         };
 
-        new Chart(ctx, {
+        if (this._riskChart) {
+            try { this._riskChart.destroy(); } catch (_) {}
+        }
+
+        this._riskChart = new window.Chart(canvas, {
             type: 'doughnut',
             data: {
                 labels: Object.keys(riskCounts),
@@ -334,6 +344,30 @@ class MDRXDRSystem {
                 </div>
                 <div class="patient-risk risk-${patient.riskLevel.toLowerCase()}">
                     ${patient.riskScore}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    filterPatients(query) {
+        const term = (query || '').toLowerCase().trim();
+        const filtered = this.patients.filter(p =>
+            p.patientId.toLowerCase().includes(term) || p.name.toLowerCase().includes(term)
+        );
+        const patientList = document.getElementById('patientList');
+        if (!patientList) return;
+        patientList.innerHTML = filtered.map(patient => `
+            <div class="patient-item ${'${'}patient.resistanceType === 'XDR' ? 'xdr-patient' : ''}">
+                <div class="patient-info">
+                    <strong>${'${'}patient.name}</strong>
+                    <span>${'${'}patient.patientId} - ${'${'}patient.ward}</span>
+                    ${'${'}patient.resistanceType === 'XDR' ?
+                        '<span class="xdr-badge">XDR</span>' :
+                        patient.resistanceType === 'Pre-XDR' ?
+                        '<span class="pre-xdr-badge">Pre-XDR</span>' : ''}
+                </div>
+                <div class="patient-risk risk-${'${'}patient.riskLevel.toLowerCase()}" onclick="selectPatient('${'${'}patient.patientId}')">
+                    ${'${'}patient.riskScore}
                 </div>
             </div>
         `).join('');
