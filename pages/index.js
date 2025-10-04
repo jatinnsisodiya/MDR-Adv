@@ -238,6 +238,78 @@ export default function Home() {
                                 <option value="3">50+ (Very High)</option>
                             </select>
                         </div>
+                        <div class="factor-group">
+                            <label>General Surgery Ward Visits</label>
+                            <select id="surgeryVisits">
+                                <option value="0">None</option>
+                                <option value="1">1 visit</option>
+                                <option value="2">2-3 visits</option>
+                                <option value="3">4+ visits</option>
+                            </select>
+                        </div>
+                        <div class="factor-group">
+                            <label>Antibiotic Episodes</label>
+                            <select id="antibioticEpisodes">
+                                <option value="0">None</option>
+                                <option value="1">1-2 episodes</option>
+                                <option value="2">3-4 episodes</option>
+                                <option value="3">5+ episodes</option>
+                            </select>
+                        </div>
+                        <div class="factor-group">
+                            <label>Previous Comorbidities</label>
+                            <select id="prevComorbidities">
+                                <option value="0">None</option>
+                                <option value="1">Mild</option>
+                                <option value="2">Moderate</option>
+                                <option value="3">Severe</option>
+                            </select>
+                        </div>
+                        <div class="factor-group">
+                            <label>Current Comorbidities</label>
+                            <select id="currComorbidities">
+                                <option value="0">None</option>
+                                <option value="1">Mild</option>
+                                <option value="2">Moderate</option>
+                                <option value="3">Severe</option>
+                            </select>
+                        </div>
+                        <div class="factor-group">
+                            <label>Hospital Stay Duration</label>
+                            <select id="hospitalStay">
+                                <option value="0">0-3 days</option>
+                                <option value="1">4-7 days</option>
+                                <option value="2">8-14 days</option>
+                                <option value="3">15+ days</option>
+                            </select>
+                        </div>
+                        <div class="factor-group">
+                            <label>Prior Ventilator History</label>
+                            <select id="ventilatorHistory">
+                                <option value="0">None</option>
+                                <option value="1">Brief</option>
+                                <option value="2">Moderate</option>
+                                <option value="3">Prolonged</option>
+                            </select>
+                        </div>
+                        <div class="factor-group">
+                            <label>Prior Catheter History</label>
+                            <select id="catheterHistory">
+                                <option value="0">None</option>
+                                <option value="1">Brief</option>
+                                <option value="2">Moderate</option>
+                                <option value="3">Prolonged</option>
+                            </select>
+                        </div>
+                        <div class="factor-group">
+                            <label>APACHE II Score</label>
+                            <select id="apacheScore">
+                                <option value="0">0-9 (Low)</option>
+                                <option value="1">10-19 (Medium)</option>
+                                <option value="2">20-29 (High)</option>
+                                <option value="3">30+ (Very High)</option>
+                            </select>
+                        </div>
                     </div>
 
                     <button class="btn-primary" onclick="calculateRisk()">
