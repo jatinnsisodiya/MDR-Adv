@@ -840,8 +840,14 @@ class MDRXDRSystem {
     }
 
     loadHeatMap() {
-        // Implement heat map visualization
-        console.log('Loading heat map module...');
+        const grid = document.getElementById('heatMapGrid');
+        if (!grid) return;
+        grid.innerHTML = this.zones.map(z => `
+            <div class="zone-item ${z.riskLevel === 'xdr' ? 'xdr-zone' : z.riskLevel+'-zone'}">
+                <span class="zone-name">${z.zone}</span>
+                <span class="zone-status">${z.riskLevel.toUpperCase()}${z.xdrCases ? ' • XDR: '+z.xdrCases : ''}</span>
+            </div>
+        `).join('');
     }
 
     loadAlerts() {
