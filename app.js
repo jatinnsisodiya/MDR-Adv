@@ -501,7 +501,7 @@ class MDRXDRSystem {
                 content += '<li>📋 Document all contacts in past 48 hours</li>';
                 break;
             case 'Medium':
-                content += '<li>📊 Regular monitoring and assessment</li>';
+                content += '<li>���� Regular monitoring and assessment</li>';
                 content += '<li>🧪 CBNAAT testing if symptoms develop</li>';
                 content += '<li>🏥 Consider isolation if clinical suspicion</li>';
                 break;
@@ -880,6 +880,20 @@ class MDRXDRSystem {
             this.updateAlertCount();
             if (this.currentModule === 'alerts') this.loadAlerts();
         }
+    }
+
+    escalateOverdueAlerts() {
+        const now = Date.now();
+        this.alerts.forEach(a => {
+            if (!a.acknowledged && (now - new Date(a.timestamp).getTime()) > 30*60*1000) {
+                a.level = Math.min(5, a.level + 1);
+                if (!a.description.includes('Escalated')) {
+                    a.description += ' (Escalated due to no acknowledgement)';
+                }
+            }
+        });
+        if (this.currentModule === 'alerts') this.loadAlerts();
+        this.updateAlertCount();
     }
 
     loadHygiene() {
