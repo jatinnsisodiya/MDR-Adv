@@ -876,8 +876,15 @@ class MDRXDRSystem {
     }
 
     loadHygiene() {
-        // Implement hygiene monitoring
-        console.log('Loading hygiene module...');
+        const body = document.getElementById('hygieneTableBody');
+        if (!body) return;
+        body.innerHTML = this.hygieneData.map(h => `
+            <tr>
+                <td>${h.department}</td>
+                <td>${h.hygieneCompliance}%</td>
+                <td>${h.priority}</td>
+            </tr>
+        `).join('');
     }
 
     loadReports() {
