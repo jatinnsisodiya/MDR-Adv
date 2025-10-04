@@ -6,7 +6,7 @@ const nextConfig = {
     domains: ['cdn.builder.io', 'builder.io'],
   },
   env: {
-    BUILDER_PUBLIC_KEY: process.env.BUILDER_PUBLIC_KEY,
+    BUILDER_PUBLIC_KEY: process.env.BUILDER_PUBLIC_KEY || "",
   },
   async headers() {
     return [

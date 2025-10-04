@@ -849,7 +849,26 @@ function initiateOutbreakProtocol() {
     alert('🚨 OUTBREAK PROTOCOL INITIATED\n\n1. Immediate facility lockdown\n2. Contact tracing activated\n3. All staff notified\n4. External health authorities contacted\n5. Enhanced PPE protocols in effect');
 }
 
-// Initialize system when page loads
-document.addEventListener('DOMContentLoaded', function() {
-    window.mdrSystem = new MDRXDRSystem();
-});
+// Initialize system when page loads or immediately if DOM already loaded
+if (typeof window !== 'undefined') {
+    // Expose class and helpers to global scope for UI event handlers
+    window.MDRXDRSystem = MDRXDRSystem;
+    window.calculateRisk = calculateRisk;
+    window.selectPatient = selectPatient;
+    window.startNewTest = startNewTest;
+    window.refreshTests = refreshTests;
+    window.viewTestDetails = viewTestDetails;
+    window.initiateOutbreakProtocol = initiateOutbreakProtocol;
+
+    const init = () => {
+        if (!window.mdrSystem) {
+            window.mdrSystem = new MDRXDRSystem();
+        }
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+}
