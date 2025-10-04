@@ -468,9 +468,11 @@ class MDRXDRSystem {
 
         // High risk factors for XDR progression
         if (factors.mdrHistory >= 2) xdrScore += 3; // Previous MDR/XDR
-        if (factors.antibiotics >= 2) xdrScore += 2; // Multiple antibiotic resistance
+        if (factors.antibioticEpisodes >= 2) xdrScore += 2; // Frequent antibiotic episodes
         if (factors.immunity >= 2) xdrScore += 2; // Immunocompromised
         if (factors.locality >= 2) xdrScore += 1; // High endemic area
+        if (factors.ventilatorHistory >= 1) xdrScore += 1;
+        if (factors.catheterHistory >= 1) xdrScore += 1;
         if (totalScore >= 20) xdrScore += 2; // Overall high risk
 
         if (xdrScore >= 6) return 'Critical';
