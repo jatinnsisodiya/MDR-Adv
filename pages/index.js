@@ -412,7 +412,17 @@ export default function Home() {
         <div class="module" id="heat-map">
             <div class="module-header">
                 <h2><i class="fas fa-map-marked-alt"></i> Hospital Heat Map</h2>
-                <p class="module-subtitle">Zone risk overview</p>
+                <p class="module-subtitle">Infection hotspot visualization with playback</p>
+            </div>
+            <div class="heatmap-controls">
+                <button class="btn-secondary" id="heatPlayBtn"><i class="fas fa-play"></i> Play</button>
+                <button class="btn-secondary" id="heatPauseBtn"><i class="fas fa-pause"></i> Pause</button>
+                <input type="range" id="heatTimeline" min="0" max="24" value="14" />
+                <span class="timeline-time" id="heatTimeLabel">14:00</span>
+            </div>
+            <div class="heatmap-container">
+                <img class="heatmap-image" alt="Hospital layout" src="https://cdn.builder.io/api/v1/image/assets%2Fe8d44dbf767e408ba3471eaab1ad22ad%2F4f88bff21bd8477f8ff7f1cf8aa6c3af?format=webp&width=800" />
+                <div class="heat-overlay" id="heatOverlay"></div>
             </div>
             <div class="hospital-status">
                 <div class="zone-list" id="heatMapGrid"></div>
@@ -447,6 +457,56 @@ export default function Home() {
                         <tbody id="hygieneTableBody"></tbody>
                     </table>
                 </div>
+            </div>
+        </div>
+
+        <div class="module" id="reports">
+            <div class="module-header">
+                <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+                <p class="module-subtitle">Comprehensive infection control reporting</p>
+            </div>
+            <div class="reports-controls">
+                <select id="reportType">
+                    <option value="daily">Daily Report</option>
+                    <option value="weekly">Weekly Report</option>
+                    <option value="monthly">Monthly Report</option>
+                </select>
+                <input type="date" id="reportDate" />
+                <button class="btn-primary" onclick="generateReport()"><i class="fas fa-file"></i> Generate Report</button>
+                <button class="btn-secondary" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export PDF</button>
+            </div>
+            <div class="reports-summary">
+                <div class="metric-card">
+                    <div class="metric-content">
+                        <h3>Total Risk Assessments</h3>
+                        <span class="metric-value" id="raCount">0</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-content">
+                        <h3>CBNAAT Tests Completed</h3>
+                        <span class="metric-value" id="cbnaatCount">0</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-content">
+                        <h3>MDR Cases Detected</h3>
+                        <span class="metric-value" id="mdrDetected">0</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-content">
+                        <h3>Average Hygiene Compliance</h3>
+                        <span class="metric-value" id="hygieneAvg">0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h3>Weekly Trends</h3>
+                <canvas id="reportTrendChart"></canvas>
+            </div>
+            <div class="report-design-preview">
+                <img alt="Reports design" src="https://cdn.builder.io/api/v1/image/assets%2Fe8d44dbf767e408ba3471eaab1ad22ad%2Fbdbe3d5067c7474292470ae6a97261ed?format=webp&width=800" />
             </div>
         </div>
     </main>
