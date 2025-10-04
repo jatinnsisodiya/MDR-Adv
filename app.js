@@ -816,8 +816,27 @@ class MDRXDRSystem {
 
     // Additional module loading methods
     loadContactTracing() {
-        // Implement contact tracing visualization
-        console.log('Loading contact tracing module...');
+        const container = document.getElementById('contactNetwork');
+        const list = document.getElementById('contactList');
+        if (!container || !list) return;
+
+        // Simple contact inference: patients in same ward considered contacts
+        const contacts = [];
+        this.patients.forEach(p => {
+            const group = this.patients.filter(o => o.ward === p.ward && o.patientId !== p.patientId);
+            contacts.push({ id: p.patientId, name: p.name, ward: p.ward, contacts: group.map(g=>g.patientId)});
+        });
+
+        list.innerHTML = contacts.map(c => `
+            <div class="alert-item ${c.contacts.length >= 2 ? 'critical-alert' : c.contacts.length === 1 ? 'xdr-alert' : ''}">
+                <i class="fas fa-project-diagram"></i>
+                <div class="alert-content">
+                    <strong>${c.name} (${c.id})</strong>
+                    <p>Ward: ${c.ward} • Contacts: ${c.contacts.join(', ') || 'None'}</p>
+                    <small>${c.contacts.length} close contact(s) inferred</small>
+                </div>
+            </div>
+        `).join('');
     }
 
     loadHeatMap() {
