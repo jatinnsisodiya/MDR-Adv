@@ -9,7 +9,8 @@ export default function Home() {
     async function setup() {
       const mod = await import('chart.js/auto');
       if (typeof window !== 'undefined') {
-        window.Chart = mod.default;
+        const ChartCtor = mod.Chart || mod.default || mod;
+        window.Chart = ChartCtor;
       }
       if (containerRef.current && !cancelled) {
         containerRef.current.innerHTML = `
