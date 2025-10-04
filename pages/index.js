@@ -330,6 +330,12 @@ export default function Home() {
         `;
       }
       await import('../app.js');
+      if (typeof window !== 'undefined' && window.mdrSystem) {
+        if (window.Chart) {
+          try { window.mdrSystem.initDashboardCharts(); } catch (_) {}
+        }
+        try { window.mdrSystem.updateMetrics(); } catch (_) {}
+      }
     }
     setup();
     return () => { cancelled = true; };
