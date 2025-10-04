@@ -851,8 +851,28 @@ class MDRXDRSystem {
     }
 
     loadAlerts() {
-        // Implement alerts management
-        console.log('Loading alerts module...');
+        const container = document.getElementById('alertsList');
+        if (!container) return;
+        container.innerHTML = this.alerts.map(a => `
+            <div class="alert-item ${a.level >= 5 ? 'xdr-alert' : a.level >= 4 ? 'critical-alert' : ''}">
+                <i class="${a.level >= 5 ? 'fas fa-skull-crossbones' : 'fas fa-exclamation-circle'}"></i>
+                <div class="alert-content">
+                    <strong>${a.type}</strong>
+                    <p>${a.description}</p>
+                    <small>${new Date(a.timestamp).toLocaleString()} • Patient ${a.patient}</small>
+                </div>
+                <button class="btn-small" data-ack-alert="${a.alertId}">${a.acknowledged ? 'Acked' : 'Acknowledge'}</button>
+            </div>
+        `).join('');
+    }
+
+    acknowledgeAlert(id) {
+        const alert = this.alerts.find(a => a.alertId === id);
+        if (alert) {
+            alert.acknowledged = true;
+            this.updateAlertCount();
+            if (this.currentModule === 'alerts') this.loadAlerts();
+        }
     }
 
     loadHygiene() {
