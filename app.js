@@ -893,6 +893,7 @@ if (typeof window !== 'undefined') {
     window.refreshTests = refreshTests;
     window.viewTestDetails = viewTestDetails;
     window.initiateOutbreakProtocol = initiateOutbreakProtocol;
+    window.acknowledgeAlert = (id) => window.mdrSystem.acknowledgeAlert(id);
 
     const init = () => {
         if (!window.mdrSystem) {
