@@ -5,7 +5,7 @@ class MDRXDRSystem {
         this.patients = [
             {
                 patientId: "P001", 
-                name: "John Doe", 
+                name: "Vikas", 
                 age: 65, 
                 ward: "ICU", 
                 riskScore: 22, 
@@ -15,7 +15,7 @@ class MDRXDRSystem {
             },
             {
                 patientId: "P002", 
-                name: "Jane Smith", 
+                name: "Ramlal", 
                 age: 34, 
                 ward: "General", 
                 riskScore: 12, 
@@ -25,7 +25,7 @@ class MDRXDRSystem {
             },
             {
                 patientId: "P003", 
-                name: "Robert Johnson", 
+                name: "Aman", 
                 age: 78, 
                 ward: "Isolation", 
                 riskScore: 28, 
@@ -35,7 +35,7 @@ class MDRXDRSystem {
             },
             {
                 patientId: "P004", 
-                name: "Maria Garcia", 
+                name: "Shakira", 
                 age: 52, 
                 ward: "ICU", 
                 riskScore: 26, 
