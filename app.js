@@ -388,18 +388,31 @@ class MDRXDRSystem {
             factors[select.id] = parseInt(select.value) || 0;
         });
 
-        // Enhanced risk calculation with XDR factors
+        // 14-factor weighted model normalized to 0-30
         const weights = {
-            age: 0.05, immunity: 0.15, locality: 0.08, nutrition: 0.10,
-            icuDays: 0.12, mdrHistory: 0.20, antibiotics: 0.15, sapsScore: 0.15
+            age: 0.05,
+            immunity: 0.15,
+            locality: 0.08,
+            nutrition: 0.10,
+            icuDays: 0.12,
+            surgeryVisits: 0.06,
+            antibioticEpisodes: 0.12,
+            prevComorbidities: 0.08,
+            currComorbidities: 0.08,
+            hospitalStay: 0.06,
+            ventilatorHistory: 0.05,
+            catheterHistory: 0.05,
+            sapsScore: 0.10,
+            apacheScore: 0.10
         };
+        const totalWeight = Object.values(weights).reduce((a,b)=>a+b,0);
 
-        let totalScore = 0;
+        let normalized = 0;
         Object.entries(factors).forEach(([factor, value]) => {
-            totalScore += value * (weights[factor] || 0);
+            const w = weights[factor] || 0;
+            normalized += w * (Math.min(3, Math.max(0, value)) / 3);
         });
-
-        totalScore = Math.round(totalScore);
+        let totalScore = Math.round((normalized / totalWeight) * 30);
 
         // Determine risk level
         let riskLevel = 'Low';
