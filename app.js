@@ -850,6 +850,13 @@ class MDRXDRSystem {
         `).join('');
     }
 
+    getZoneRiskAtHour(z, hour) {
+        if (z.zone.includes('Isolation')) return hour>=12 && hour<=18 ? 'xdr' : 'high';
+        if (z.zone.includes('ICU')) return hour>=10 && hour<=16 ? 'high' : 'medium';
+        if (z.zone.includes('General')) return hour>=14 && hour<=20 ? 'medium' : 'low';
+        return 'low';
+    }
+
     loadAlerts() {
         const container = document.getElementById('alertsList');
         if (!container) return;
