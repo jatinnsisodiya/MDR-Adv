@@ -501,7 +501,7 @@ class MDRXDRSystem {
                 content += '<li>📋 Document all contacts in past 48 hours</li>';
                 break;
             case 'Medium':
-                content += '<li>���� Regular monitoring and assessment</li>';
+                content += '<li>📊 Regular monitoring and assessment</li>';
                 content += '<li>🧪 CBNAAT testing if symptoms develop</li>';
                 content += '<li>🏥 Consider isolation if clinical suspicion</li>';
                 break;
@@ -991,6 +991,8 @@ if (typeof window !== 'undefined') {
     window.viewTestDetails = viewTestDetails;
     window.initiateOutbreakProtocol = initiateOutbreakProtocol;
     window.acknowledgeAlert = (id) => window.mdrSystem.acknowledgeAlert(id);
+    window.generateReport = () => window.mdrSystem.loadReports();
+    window.exportPDF = () => window.print();
 
     const init = () => {
         if (!window.mdrSystem) {
