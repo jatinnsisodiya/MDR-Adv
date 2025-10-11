@@ -956,8 +956,80 @@ class MDRXDRSystem {
     }
 
     loadReports() {
-        // Implement reporting dashboard
-        console.log('Loading reports module...');
+        const monthDateInput = document.getElementById('reportDate');
+        const prevBtn = document.getElementById('repPrevBtn');
+        const nextBtn = document.getElementById('repNextBtn');
+        const label = document.getElementById('repMonthLabel');
+        const grid = document.getElementById('reportsCalendar');
+        if (!grid || !label) return;
+
+        let base = this.currentReportMonth;
+        if (monthDateInput && monthDateInput.value) {
+            const d = new Date(monthDateInput.value);
+            if (!isNaN(d)) base = d;
+        }
+        this.currentReportMonth = new Date(base.getFullYear(), base.getMonth(), 1);
+
+        const year = this.currentReportMonth.getFullYear();
+        const month = this.currentReportMonth.getMonth();
+        const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        label.textContent = `${monthNames[month]} ${year}`;
+
+        const firstDay = new Date(year, month, 1);
+        const startDay = firstDay.getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const prevMonthDays = new Date(year, month, 0).getDate();
+
+        const cells = [];
+        for (let i = startDay - 1; i >= 0; i--) {
+            const day = prevMonthDays - i;
+            cells.push({ outside: true, date: new Date(year, month - 1, day) });
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+            cells.push({ outside: false, date: new Date(year, month, d) });
+        }
+        while (cells.length % 7 !== 0 || cells.length < 42) {
+            const nextIndex = cells.length - (startDay + daysInMonth);
+            cells.push({ outside: true, date: new Date(year, month + 1, nextIndex + 1) });
+        }
+
+        grid.innerHTML = cells.map(c => {
+            const key = this._fmtDate(c.date);
+            const ra = this.reportStats.raByDate[key] || 0;
+            const tests = this.reportStats.testsCompletedByDate[key] || 0;
+            const alerts = this.reportStats.alertsByDate[key] || 0;
+            return `
+              <div class="cal-day ${c.outside ? 'outside' : ''}" title="${key}">
+                <div class="cal-date">${c.date.getDate()}</div>
+                <div class="cal-metrics">
+                  ${ra ? `<div class=\"badge ra\"><i class=\"fas fa-clipboard-list\"></i> ${ra} RA</div>` : ''}
+                  ${tests ? `<div class=\"badge tests\"><i class=\"fas fa-vial\"></i> ${tests} Tests</div>` : ''}
+                  ${alerts ? `<div class=\"badge alerts\"><i class=\"fas fa-bell\"></i> ${alerts} Alerts</div>` : ''}
+                </div>
+              </div>`;
+        }).join('');
+
+        if (prevBtn) prevBtn.onclick = () => {
+            this.currentReportMonth = new Date(year, month - 1, 1);
+            if (monthDateInput) monthDateInput.value = `${this.currentReportMonth.getFullYear()}-${String(this.currentReportMonth.getMonth()+1).padStart(2,'0')}-01`;
+            this.loadReports();
+        };
+        if (nextBtn) nextBtn.onclick = () => {
+            this.currentReportMonth = new Date(year, month + 1, 1);
+            if (monthDateInput) monthDateInput.value = `${this.currentReportMonth.getFullYear()}-${String(this.currentReportMonth.getMonth()+1).padStart(2,'0')}-01`;
+            this.loadReports();
+        };
+
+        const monthKeyPrefix = `${year}-${String(month+1).padStart(2,'0')}-`;
+        const sum = (obj) => Object.entries(obj).reduce((acc,[k,v]) => acc + (k.startsWith(monthKeyPrefix) ? v : 0), 0);
+        const raCountEl = document.getElementById('raCount');
+        const cbCountEl = document.getElementById('cbnaatCount');
+        const mdrDetectedEl = document.getElementById('mdrDetected');
+        const hygieneAvgEl = document.getElementById('hygieneAvg');
+        if (raCountEl) raCountEl.textContent = sum(this.reportStats.raByDate);
+        if (cbCountEl) cbCountEl.textContent = sum(this.reportStats.testsCompletedByDate);
+        if (mdrDetectedEl) mdrDetectedEl.textContent = this.patients.filter(p => p.resistanceType === 'MDR' || p.resistanceType === 'Pre-XDR').length;
+        if (hygieneAvgEl) hygieneAvgEl.textContent = `${Math.round(this.hygieneData.reduce((a,b)=>a+b.hygieneCompliance,0)/this.hygieneData.length)}%`;
     }
 
     updateTests() {
