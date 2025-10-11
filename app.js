@@ -144,6 +144,46 @@ class MDRXDRSystem {
         this.seedReportStatsFromExisting();
     }
 
+    _fmtDate(d) {
+        const dt = new Date(d);
+        const y = dt.getFullYear();
+        const m = `${(dt.getMonth()+1)}`.padStart(2,'0');
+        const day = `${dt.getDate()}`.padStart(2,'0');
+        return `${y}-${m}-${day}`;
+    }
+
+    _inc(obj, key) {
+        obj[key] = (obj[key] || 0) + 1;
+    }
+
+    seedReportStatsFromExisting() {
+        (this.alerts || []).forEach(a => {
+            const k = this._fmtDate(a.timestamp || Date.now());
+            this._inc(this.reportStats.alertsByDate, k);
+        });
+        (this.tests || []).forEach(t => {
+            if (t.status === 'completed') {
+                const k = this._fmtDate(Date.now());
+                this._inc(this.reportStats.testsCompletedByDate, k);
+            }
+        });
+    }
+
+    recordRiskAssessment(date = new Date()) {
+        const k = this._fmtDate(date);
+        this._inc(this.reportStats.raByDate, k);
+    }
+
+    recordTestCompleted(date = new Date()) {
+        const k = this._fmtDate(date);
+        this._inc(this.reportStats.testsCompletedByDate, k);
+    }
+
+    recordAlert(date = new Date()) {
+        const k = this._fmtDate(date);
+        this._inc(this.reportStats.alertsByDate, k);
+    }
+
     init() {
         this.setupEventListeners();
         this.updateTime();
