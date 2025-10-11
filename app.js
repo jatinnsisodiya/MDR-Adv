@@ -714,6 +714,7 @@ class MDRXDRSystem {
 
         this.alerts.unshift(alert);
         this.updateAlertCount();
+        this.recordAlert(alert.timestamp);
 
         // Trigger visual and audio alerts
         this.showNotification(alert, true);
