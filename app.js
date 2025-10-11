@@ -259,10 +259,7 @@ class MDRXDRSystem {
 
             // Add pulsing animation for XDR alerts
             const hasXDRAlert = activeAlerts.some(alert => alert.type.includes('XDR'));
-            if (hasXDRAlert) {
-                alertCount.style.animation = 'pulse 1s infinite';
-                alertCount.style.background = '#8B0000';
-            }
+            alertCount.classList.toggle('pulsing', hasXDRAlert);
         }
     }
 
@@ -449,13 +446,14 @@ class MDRXDRSystem {
         // Show XDR progression warning
         if (xdrProgression) {
             if (xdrRisk === 'High' || xdrRisk === 'Critical') {
-                xdrProgression.style.display = 'block';
+                xdrProgression.classList.remove('is-hidden');
                 xdrProgression.innerHTML = `
                     <i class="fas fa-skull-crossbones"></i>
                     <span>HIGH XDR PROGRESSION RISK - Enhanced Monitoring Required</span>
                 `;
             } else {
-                xdrProgression.style.display = 'none';
+                xdrProgression.classList.add('is-hidden');
+                xdrProgression.innerHTML = '';
             }
         }
 
