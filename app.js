@@ -699,6 +699,8 @@ class MDRXDRSystem {
         }
 
         this.updateTestsGrid();
+        this.recordTestCompleted(new Date());
+        if (this.currentModule === 'reports') this.loadReports();
     }
 
     triggerXDRAlert(patientId) {
