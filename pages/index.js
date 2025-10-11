@@ -520,34 +520,8 @@ export default function Home() {
 
       <aside class="right-panel">
         <div class="panel-card">
-          <h3>August 2025</h3>
+          <h3>Calendar</h3>
           <input class="calendar-input" type="date" />
-        </div>
-        <div class="panel-card">
-          <h3>Doctor's appointment</h3>
-          <div class="appointments-list">
-            <div class="appointment-item">
-              <div class="appointment-icon"><i class="fas fa-heart-pulse"></i></div>
-              <div class="appointment-info">
-                <strong>Heart Surgeon</strong>
-                <div>01:40 PM - 5:41 PM • Dr. Viktor Doe</div>
-              </div>
-            </div>
-            <div class="appointment-item">
-              <div class="appointment-icon"><i class="fas fa-brain"></i></div>
-              <div class="appointment-info">
-                <strong>Neurologist</strong>
-                <div>03:00 PM • Dr. Mikel White</div>
-              </div>
-            </div>
-            <div class="appointment-item">
-              <div class="appointment-icon"><i class="fas fa-user-doctor"></i></div>
-              <div class="appointment-info">
-                <strong>Pediatrician</strong>
-                <div>05:30 PM • Dr. Jane Rice</div>
-              </div>
-            </div>
-          </div>
         </div>
       </aside>
     </div>
