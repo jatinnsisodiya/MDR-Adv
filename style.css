@@ -807,7 +807,7 @@ body {
 .topbar-search { flex: 1; display: flex; align-items: center; gap: 0.5rem; }
 .search-input { flex: 1; padding: 0.5rem 0.75rem; border: 2px solid var(--color-border); border-radius: 0.5rem; background: var(--color-surface); color: var(--color-text-primary); }
 
-.content-area { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+.content-area { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
 .right-panel { position: sticky; top: 84px; align-self: start; height: calc(100vh - 100px); overflow: auto; display: flex; flex-direction: column; gap: 1rem; }
 .panel-card { background: var(--color-surface); border-radius: 1rem; padding: 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
 .calendar-input { width: 100%; padding: 0.5rem 0.75rem; border: 2px solid var(--color-border); border-radius: 0.5rem; background: var(--color-surface); }
