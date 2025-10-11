@@ -47,6 +47,10 @@ export default function Home() {
   <div class="main-column">
     <header class="app-header">
       <div class="header-content">
+        <div class="app-title-block">
+          <h1 class="app-title"><i class="fas fa-shield-virus"></i> MDR/XDR Control System</h1>
+          <div class="app-subtitle">Multi & Extensively Drug-Resistant Pathogen Management</div>
+        </div>
         <div class="topbar-search">
           <i class="fas fa-magnifying-glass"></i>
           <input class="search-input" type="text" placeholder="Search patient, test, zone..." />
@@ -530,12 +534,6 @@ export default function Home() {
         </div>
       </main>
 
-      <aside class="right-panel">
-        <div class="panel-card">
-          <h3>Calendar</h3>
-          <input class="calendar-input" type="date" />
-        </div>
-      </aside>
     </div>
   </div>
 </div>
