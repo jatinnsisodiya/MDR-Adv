@@ -141,6 +141,7 @@ class MDRXDRSystem {
         };
 
         this.init();
+        this.seedReportStatsFromExisting();
     }
 
     init() {
