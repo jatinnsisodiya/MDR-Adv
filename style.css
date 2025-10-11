@@ -825,6 +825,12 @@ body {
   }
 }
 
+/* Helper visibility */
+.is-hidden { display: none !important; }
+
+/* Alert pulsing state */
+.alert-count.pulsing { animation: pulse 1s infinite; background: var(--color-xdr-primary); }
+
 /* Additional utility classes */
 .text-center { text-align: center; }
 .text-right { text-align: right; }
