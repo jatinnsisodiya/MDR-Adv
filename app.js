@@ -5,7 +5,7 @@ class MDRXDRSystem {
         this.patients = [
             {
                 patientId: "P001", 
-                name: "John Doe", 
+                name: "Vikas", 
                 age: 65, 
                 ward: "ICU", 
                 riskScore: 22, 
@@ -15,7 +15,7 @@ class MDRXDRSystem {
             },
             {
                 patientId: "P002", 
-                name: "Jane Smith", 
+                name: "Ramlal", 
                 age: 34, 
                 ward: "General", 
                 riskScore: 12, 
@@ -25,7 +25,7 @@ class MDRXDRSystem {
             },
             {
                 patientId: "P003", 
-                name: "Robert Johnson", 
+                name: "Aman", 
                 age: 78, 
                 ward: "Isolation", 
                 riskScore: 28, 
@@ -35,7 +35,7 @@ class MDRXDRSystem {
             },
             {
                 patientId: "P004", 
-                name: "Maria Garcia", 
+                name: "Shakira", 
                 age: 52, 
                 ward: "ICU", 
                 riskScore: 26, 
@@ -131,12 +131,57 @@ class MDRXDRSystem {
             {department: "Emergency", hygieneCompliance: 78, priority: "Low"}
         ];
 
+        // Reporting stats storage
+        this.reportStats = { raByDate: {}, testsCompletedByDate: {}, alertsByDate: {} };
+        this.currentReportMonth = new Date();
+
         this.riskFactors = {
             age: 0, immunity: 0, locality: 0, nutrition: 0,
             icuDays: 0, mdrHistory: 0, antibiotics: 0, sapsScore: 0
         };
 
         this.init();
+        this.seedReportStatsFromExisting();
+    }
+
+    _fmtDate(d) {
+        const dt = new Date(d);
+        const y = dt.getFullYear();
+        const m = `${(dt.getMonth()+1)}`.padStart(2,'0');
+        const day = `${dt.getDate()}`.padStart(2,'0');
+        return `${y}-${m}-${day}`;
+    }
+
+    _inc(obj, key) {
+        obj[key] = (obj[key] || 0) + 1;
+    }
+
+    seedReportStatsFromExisting() {
+        (this.alerts || []).forEach(a => {
+            const k = this._fmtDate(a.timestamp || Date.now());
+            this._inc(this.reportStats.alertsByDate, k);
+        });
+        (this.tests || []).forEach(t => {
+            if (t.status === 'completed') {
+                const k = this._fmtDate(Date.now());
+                this._inc(this.reportStats.testsCompletedByDate, k);
+            }
+        });
+    }
+
+    recordRiskAssessment(date = new Date()) {
+        const k = this._fmtDate(date);
+        this._inc(this.reportStats.raByDate, k);
+    }
+
+    recordTestCompleted(date = new Date()) {
+        const k = this._fmtDate(date);
+        this._inc(this.reportStats.testsCompletedByDate, k);
+    }
+
+    recordAlert(date = new Date()) {
+        const k = this._fmtDate(date);
+        this._inc(this.reportStats.alertsByDate, k);
     }
 
     init() {
@@ -154,7 +199,10 @@ class MDRXDRSystem {
         // Navigation
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
-                this.switchModule(e.target.dataset.module);
+                const moduleId = e.currentTarget?.dataset?.module;
+                if (moduleId) {
+                    this.switchModule(moduleId);
+                }
             });
         });
 
@@ -172,20 +220,32 @@ class MDRXDRSystem {
                 this.updateRiskCalculation();
             });
         });
+
+        // Alerts actions (acknowledge)
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-ack-alert]');
+            if (btn) {
+                const id = btn.getAttribute('data-ack-alert');
+                this.acknowledgeAlert(id);
+            }
+        });
     }
 
     switchModule(moduleId) {
+        if (!moduleId) return;
         // Update navigation
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.classList.remove('active');
         });
-        document.querySelector(`[data-module="${moduleId}"]`).classList.add('active');
+        const navBtn = document.querySelector(`[data-module="${moduleId}"]`);
+        if (navBtn) navBtn.classList.add('active');
 
         // Update modules
         document.querySelectorAll('.module').forEach(module => {
             module.classList.remove('active');
         });
-        document.getElementById(moduleId).classList.add('active');
+        const activeModule = document.getElementById(moduleId);
+        if (activeModule) activeModule.classList.add('active');
 
         this.currentModule = moduleId;
 
@@ -244,10 +304,7 @@ class MDRXDRSystem {
 
             // Add pulsing animation for XDR alerts
             const hasXDRAlert = activeAlerts.some(alert => alert.type.includes('XDR'));
-            if (hasXDRAlert) {
-                alertCount.style.animation = 'pulse 1s infinite';
-                alertCount.style.background = '#8B0000';
-            }
+            alertCount.classList.toggle('pulsing', hasXDRAlert);
         }
     }
 
@@ -274,8 +331,8 @@ class MDRXDRSystem {
     }
 
     initDashboardCharts() {
-        const ctx = document.getElementById('riskDistributionChart');
-        if (!ctx) return;
+        const canvas = document.getElementById('riskDistributionChart');
+        if (!canvas || typeof window === 'undefined' || typeof window.Chart === 'undefined') return;
 
         // Count patients by risk level
         const riskCounts = {
@@ -285,7 +342,11 @@ class MDRXDRSystem {
             'Critical': this.patients.filter(p => p.riskLevel === 'Critical').length
         };
 
-        new Chart(ctx, {
+        if (this._riskChart) {
+            try { this._riskChart.destroy(); } catch (_) {}
+        }
+
+        this._riskChart = new window.Chart(canvas, {
             type: 'doughnut',
             data: {
                 labels: Object.keys(riskCounts),
@@ -339,24 +400,61 @@ class MDRXDRSystem {
         `).join('');
     }
 
+    filterPatients(query) {
+        const term = (query || '').toLowerCase().trim();
+        const filtered = this.patients.filter(p =>
+            p.patientId.toLowerCase().includes(term) || p.name.toLowerCase().includes(term)
+        );
+        const patientList = document.getElementById('patientList');
+        if (!patientList) return;
+        patientList.innerHTML = filtered.map(patient => `
+            <div class="patient-item ${'${'}patient.resistanceType === 'XDR' ? 'xdr-patient' : ''}">
+                <div class="patient-info">
+                    <strong>${'${'}patient.name}</strong>
+                    <span>${'${'}patient.patientId} - ${'${'}patient.ward}</span>
+                    ${'${'}patient.resistanceType === 'XDR' ?
+                        '<span class="xdr-badge">XDR</span>' :
+                        patient.resistanceType === 'Pre-XDR' ?
+                        '<span class="pre-xdr-badge">Pre-XDR</span>' : ''}
+                </div>
+                <div class="patient-risk risk-${'${'}patient.riskLevel.toLowerCase()}" onclick="selectPatient('${'${'}patient.patientId}')">
+                    ${'${'}patient.riskScore}
+                </div>
+            </div>
+        `).join('');
+    }
+
     updateRiskCalculation() {
         const factors = {};
         document.querySelectorAll('#risk-assessment select').forEach(select => {
             factors[select.id] = parseInt(select.value) || 0;
         });
 
-        // Enhanced risk calculation with XDR factors
+        // 14-factor weighted model normalized to 0-30
         const weights = {
-            age: 0.05, immunity: 0.15, locality: 0.08, nutrition: 0.10,
-            icuDays: 0.12, mdrHistory: 0.20, antibiotics: 0.15, sapsScore: 0.15
+            age: 0.05,
+            immunity: 0.15,
+            locality: 0.08,
+            nutrition: 0.10,
+            icuDays: 0.12,
+            surgeryVisits: 0.06,
+            antibioticEpisodes: 0.12,
+            prevComorbidities: 0.08,
+            currComorbidities: 0.08,
+            hospitalStay: 0.06,
+            ventilatorHistory: 0.05,
+            catheterHistory: 0.05,
+            sapsScore: 0.10,
+            apacheScore: 0.10
         };
+        const totalWeight = Object.values(weights).reduce((a,b)=>a+b,0);
 
-        let totalScore = 0;
+        let normalized = 0;
         Object.entries(factors).forEach(([factor, value]) => {
-            totalScore += value * (weights[factor] || 0);
+            const w = weights[factor] || 0;
+            normalized += w * (Math.min(3, Math.max(0, value)) / 3);
         });
-
-        totalScore = Math.round(totalScore);
+        let totalScore = Math.round((normalized / totalWeight) * 30);
 
         // Determine risk level
         let riskLevel = 'Low';
@@ -393,13 +491,14 @@ class MDRXDRSystem {
         // Show XDR progression warning
         if (xdrProgression) {
             if (xdrRisk === 'High' || xdrRisk === 'Critical') {
-                xdrProgression.style.display = 'block';
+                xdrProgression.classList.remove('is-hidden');
                 xdrProgression.innerHTML = `
                     <i class="fas fa-skull-crossbones"></i>
                     <span>HIGH XDR PROGRESSION RISK - Enhanced Monitoring Required</span>
                 `;
             } else {
-                xdrProgression.style.display = 'none';
+                xdrProgression.classList.add('is-hidden');
+                xdrProgression.innerHTML = '';
             }
         }
 
@@ -412,9 +511,11 @@ class MDRXDRSystem {
 
         // High risk factors for XDR progression
         if (factors.mdrHistory >= 2) xdrScore += 3; // Previous MDR/XDR
-        if (factors.antibiotics >= 2) xdrScore += 2; // Multiple antibiotic resistance
+        if (factors.antibioticEpisodes >= 2) xdrScore += 2; // Frequent antibiotic episodes
         if (factors.immunity >= 2) xdrScore += 2; // Immunocompromised
         if (factors.locality >= 2) xdrScore += 1; // High endemic area
+        if (factors.ventilatorHistory >= 1) xdrScore += 1;
+        if (factors.catheterHistory >= 1) xdrScore += 1;
         if (totalScore >= 20) xdrScore += 2; // Overall high risk
 
         if (xdrScore >= 6) return 'Critical';
@@ -598,6 +699,8 @@ class MDRXDRSystem {
         }
 
         this.updateTestsGrid();
+        this.recordTestCompleted(new Date());
+        if (this.currentModule === 'reports') this.loadReports();
     }
 
     triggerXDRAlert(patientId) {
@@ -613,6 +716,7 @@ class MDRXDRSystem {
 
         this.alerts.unshift(alert);
         this.updateAlertCount();
+        this.recordAlert(alert.timestamp);
 
         // Trigger visual and audio alerts
         this.showNotification(alert, true);
@@ -631,6 +735,7 @@ class MDRXDRSystem {
 
         this.alerts.unshift(alert);
         this.updateAlertCount();
+        this.recordAlert(alert.timestamp);
         this.showNotification(alert, false);
     }
 
@@ -758,28 +863,173 @@ class MDRXDRSystem {
 
     // Additional module loading methods
     loadContactTracing() {
-        // Implement contact tracing visualization
-        console.log('Loading contact tracing module...');
+        const container = document.getElementById('contactNetwork');
+        const list = document.getElementById('contactList');
+        if (!container || !list) return;
+
+        // Simple contact inference: patients in same ward considered contacts
+        const contacts = [];
+        this.patients.forEach(p => {
+            const group = this.patients.filter(o => o.ward === p.ward && o.patientId !== p.patientId);
+            contacts.push({ id: p.patientId, name: p.name, ward: p.ward, contacts: group.map(g=>g.patientId)});
+        });
+
+        list.innerHTML = contacts.map(c => `
+            <div class="alert-item ${c.contacts.length >= 2 ? 'critical-alert' : c.contacts.length === 1 ? 'xdr-alert' : ''}">
+                <i class="fas fa-project-diagram"></i>
+                <div class="alert-content">
+                    <strong>${c.name} (${c.id})</strong>
+                    <p>Ward: ${c.ward} • Contacts: ${c.contacts.join(', ') || 'None'}</p>
+                    <small>${c.contacts.length} close contact(s) inferred</small>
+                </div>
+            </div>
+        `).join('');
     }
 
     loadHeatMap() {
-        // Implement heat map visualization
-        console.log('Loading heat map module...');
+        const grid = document.getElementById('heatMapGrid');
+        if (!grid) return;
+        grid.innerHTML = this.zones.map(z => `
+            <div class="zone-item ${z.riskLevel === 'xdr' ? 'xdr-zone' : z.riskLevel+'-zone'}">
+                <span class="zone-name">${z.zone}</span>
+                <span class="zone-status">${z.riskLevel.toUpperCase()}${z.xdrCases ? ' • XDR: '+z.xdrCases : ''}</span>
+            </div>
+        `).join('');
+    }
+
+    getZoneRiskAtHour(z, hour) {
+        if (z.zone.includes('Isolation')) return hour>=12 && hour<=18 ? 'xdr' : 'high';
+        if (z.zone.includes('ICU')) return hour>=10 && hour<=16 ? 'high' : 'medium';
+        if (z.zone.includes('General')) return hour>=14 && hour<=20 ? 'medium' : 'low';
+        return 'low';
     }
 
     loadAlerts() {
-        // Implement alerts management
-        console.log('Loading alerts module...');
+        const container = document.getElementById('alertsList');
+        if (!container) return;
+        container.innerHTML = this.alerts.map(a => `
+            <div class="alert-item ${a.level >= 5 ? 'xdr-alert' : a.level >= 4 ? 'critical-alert' : ''}">
+                <i class="${a.level >= 5 ? 'fas fa-skull-crossbones' : 'fas fa-exclamation-circle'}"></i>
+                <div class="alert-content">
+                    <strong>${a.type}</strong>
+                    <p>${a.description}</p>
+                    <small>${new Date(a.timestamp).toLocaleString()} • Patient ${a.patient}</small>
+                </div>
+                <button class="btn-small" data-ack-alert="${a.alertId}">${a.acknowledged ? 'Acked' : 'Acknowledge'}</button>
+            </div>
+        `).join('');
+    }
+
+    acknowledgeAlert(id) {
+        const alert = this.alerts.find(a => a.alertId === id);
+        if (alert) {
+            alert.acknowledged = true;
+            this.updateAlertCount();
+            if (this.currentModule === 'alerts') this.loadAlerts();
+        }
+    }
+
+    escalateOverdueAlerts() {
+        const now = Date.now();
+        this.alerts.forEach(a => {
+            if (!a.acknowledged && (now - new Date(a.timestamp).getTime()) > 30*60*1000) {
+                a.level = Math.min(5, a.level + 1);
+                if (!a.description.includes('Escalated')) {
+                    a.description += ' (Escalated due to no acknowledgement)';
+                }
+            }
+        });
+        if (this.currentModule === 'alerts') this.loadAlerts();
+        this.updateAlertCount();
     }
 
     loadHygiene() {
-        // Implement hygiene monitoring
-        console.log('Loading hygiene module...');
+        const body = document.getElementById('hygieneTableBody');
+        if (!body) return;
+        body.innerHTML = this.hygieneData.map(h => `
+            <tr>
+                <td>${h.department}</td>
+                <td>${h.hygieneCompliance}%</td>
+                <td>${h.priority}</td>
+            </tr>
+        `).join('');
     }
 
     loadReports() {
-        // Implement reporting dashboard
-        console.log('Loading reports module...');
+        const monthDateInput = document.getElementById('reportDate');
+        const prevBtn = document.getElementById('repPrevBtn');
+        const nextBtn = document.getElementById('repNextBtn');
+        const label = document.getElementById('repMonthLabel');
+        const grid = document.getElementById('reportsCalendar');
+        if (!grid || !label) return;
+
+        let base = this.currentReportMonth;
+        if (monthDateInput && monthDateInput.value) {
+            const d = new Date(monthDateInput.value);
+            if (!isNaN(d)) base = d;
+        }
+        this.currentReportMonth = new Date(base.getFullYear(), base.getMonth(), 1);
+
+        const year = this.currentReportMonth.getFullYear();
+        const month = this.currentReportMonth.getMonth();
+        const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        label.textContent = `${monthNames[month]} ${year}`;
+
+        const firstDay = new Date(year, month, 1);
+        const startDay = firstDay.getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const prevMonthDays = new Date(year, month, 0).getDate();
+
+        const cells = [];
+        for (let i = startDay - 1; i >= 0; i--) {
+            const day = prevMonthDays - i;
+            cells.push({ outside: true, date: new Date(year, month - 1, day) });
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+            cells.push({ outside: false, date: new Date(year, month, d) });
+        }
+        while (cells.length % 7 !== 0 || cells.length < 42) {
+            const nextIndex = cells.length - (startDay + daysInMonth);
+            cells.push({ outside: true, date: new Date(year, month + 1, nextIndex + 1) });
+        }
+
+        grid.innerHTML = cells.map(c => {
+            const key = this._fmtDate(c.date);
+            const ra = this.reportStats.raByDate[key] || 0;
+            const tests = this.reportStats.testsCompletedByDate[key] || 0;
+            const alerts = this.reportStats.alertsByDate[key] || 0;
+            return `
+              <div class="cal-day ${c.outside ? 'outside' : ''}" title="${key}">
+                <div class="cal-date">${c.date.getDate()}</div>
+                <div class="cal-metrics">
+                  ${ra ? `<div class=\"badge ra\"><i class=\"fas fa-clipboard-list\"></i> ${ra} RA</div>` : ''}
+                  ${tests ? `<div class=\"badge tests\"><i class=\"fas fa-vial\"></i> ${tests} Tests</div>` : ''}
+                  ${alerts ? `<div class=\"badge alerts\"><i class=\"fas fa-bell\"></i> ${alerts} Alerts</div>` : ''}
+                </div>
+              </div>`;
+        }).join('');
+
+        if (prevBtn) prevBtn.onclick = () => {
+            this.currentReportMonth = new Date(year, month - 1, 1);
+            if (monthDateInput) monthDateInput.value = `${this.currentReportMonth.getFullYear()}-${String(this.currentReportMonth.getMonth()+1).padStart(2,'0')}-01`;
+            this.loadReports();
+        };
+        if (nextBtn) nextBtn.onclick = () => {
+            this.currentReportMonth = new Date(year, month + 1, 1);
+            if (monthDateInput) monthDateInput.value = `${this.currentReportMonth.getFullYear()}-${String(this.currentReportMonth.getMonth()+1).padStart(2,'0')}-01`;
+            this.loadReports();
+        };
+
+        const monthKeyPrefix = `${year}-${String(month+1).padStart(2,'0')}-`;
+        const sum = (obj) => Object.entries(obj).reduce((acc,[k,v]) => acc + (k.startsWith(monthKeyPrefix) ? v : 0), 0);
+        const raCountEl = document.getElementById('raCount');
+        const cbCountEl = document.getElementById('cbnaatCount');
+        const mdrDetectedEl = document.getElementById('mdrDetected');
+        const hygieneAvgEl = document.getElementById('hygieneAvg');
+        if (raCountEl) raCountEl.textContent = sum(this.reportStats.raByDate);
+        if (cbCountEl) cbCountEl.textContent = sum(this.reportStats.testsCompletedByDate);
+        if (mdrDetectedEl) mdrDetectedEl.textContent = this.patients.filter(p => p.resistanceType === 'MDR' || p.resistanceType === 'Pre-XDR').length;
+        if (hygieneAvgEl) hygieneAvgEl.textContent = `${Math.round(this.hygieneData.reduce((a,b)=>a+b.hygieneCompliance,0)/this.hygieneData.length)}%`;
     }
 
     updateTests() {
@@ -804,6 +1054,8 @@ class MDRXDRSystem {
 // Global functions for UI interactions
 function calculateRisk() {
     window.mdrSystem.updateRiskCalculation();
+    window.mdrSystem.recordRiskAssessment(new Date());
+    if (window.mdrSystem.currentModule === 'reports') window.mdrSystem.loadReports();
 }
 
 function selectPatient(patientId) {
@@ -849,7 +1101,29 @@ function initiateOutbreakProtocol() {
     alert('🚨 OUTBREAK PROTOCOL INITIATED\n\n1. Immediate facility lockdown\n2. Contact tracing activated\n3. All staff notified\n4. External health authorities contacted\n5. Enhanced PPE protocols in effect');
 }
 
-// Initialize system when page loads
-document.addEventListener('DOMContentLoaded', function() {
-    window.mdrSystem = new MDRXDRSystem();
-});
+// Initialize system when page loads or immediately if DOM already loaded
+if (typeof window !== 'undefined') {
+    // Expose class and helpers to global scope for UI event handlers
+    window.MDRXDRSystem = MDRXDRSystem;
+    window.calculateRisk = calculateRisk;
+    window.selectPatient = selectPatient;
+    window.startNewTest = startNewTest;
+    window.refreshTests = refreshTests;
+    window.viewTestDetails = viewTestDetails;
+    window.initiateOutbreakProtocol = initiateOutbreakProtocol;
+    window.acknowledgeAlert = (id) => window.mdrSystem.acknowledgeAlert(id);
+    window.generateReport = () => window.mdrSystem.loadReports();
+    window.exportPDF = () => window.print();
+
+    const init = () => {
+        if (!window.mdrSystem) {
+            window.mdrSystem = new MDRXDRSystem();
+        }
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+}
