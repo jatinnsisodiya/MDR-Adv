@@ -733,6 +733,7 @@ class MDRXDRSystem {
 
         this.alerts.unshift(alert);
         this.updateAlertCount();
+        this.recordAlert(alert.timestamp);
         this.showNotification(alert, false);
     }
 
