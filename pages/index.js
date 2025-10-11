@@ -14,502 +14,545 @@ export default function Home() {
       }
       if (containerRef.current && !cancelled) {
         containerRef.current.innerHTML = `
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <i class="fas fa-hospital"></i>
+      <span>MDR/XDR Control</span>
+    </div>
+    <div class="side-section">
+      <div class="side-section-title">General</div>
+      <div class="side-nav">
+        <button class="nav-btn active" data-module="dashboard"><i class="fas fa-gauge"></i> Dashboard</button>
+        <button class="nav-btn" data-module="risk-assessment"><i class="fas fa-clipboard-check"></i> Risk Assessment</button>
+        <button class="nav-btn" data-module="cbnaat"><i class="fas fa-vial"></i> CBNAAT</button>
+        <button class="nav-btn" data-module="contact-tracing"><i class="fas fa-project-diagram"></i> Contact Tracing</button>
+        <button class="nav-btn" data-module="heat-map"><i class="fas fa-map"></i> Heat Map</button>
+        <button class="nav-btn" data-module="alerts"><i class="fas fa-bell"></i> Alerts</button>
+        <button class="nav-btn" data-module="hygiene"><i class="fas fa-hands-wash"></i> Hand Hygiene</button>
+        <button class="nav-btn" data-module="reports"><i class="fas fa-chart-bar"></i> Reports</button>
+      </div>
+    </div>
+    <div class="side-section">
+      <div class="side-section-title">Settings</div>
+      <div class="side-nav">
+        <button class="nav-btn"><i class="fas fa-gear"></i> Settings</button>
+        <button class="nav-btn"><i class="fas fa-life-ring"></i> Support</button>
+      </div>
+    </div>
+    <div class="side-footer">
+      <button class="btn-secondary" id="logoutBtn"><i class="fas fa-right-from-bracket"></i> Log Out</button>
+    </div>
+  </aside>
+  <div class="main-column">
     <header class="app-header">
-        <div class="header-content">
-            <div class="app-logo">
-                <h1><i class="fas fa-shield-virus"></i> MDR/XDR Control System</h1>
-                <span class="subtitle">Multi & Extensively Drug-Resistant Pathogen Management</span>
-            </div>
-            <nav class="main-nav">
-                <button class="nav-btn active" data-module="dashboard">
-                    <i class="fas fa-tachometer-alt"></i> Dashboard
-                </button>
-                <button class="nav-btn" data-module="risk-assessment">
-                    <i class="fas fa-clipboard-check"></i> Risk Assessment
-                </button>
-                <button class="nav-btn" data-module="cbnaat">
-                    <i class="fas fa-vial"></i> CBNAAT
-                </button>
-                <button class="nav-btn" data-module="contact-tracing">
-                    <i class="fas fa-project-diagram"></i> Contact Tracing
-                </button>
-                <button class="nav-btn" data-module="heat-map">
-                    <i class="fas fa-map-marked-alt"></i> Heat Map
-                </button>
-                <button class="nav-btn" data-module="alerts">
-                    <i class="fas fa-exclamation-triangle"></i> Alerts
-                </button>
-                <button class="nav-btn" data-module="hygiene">
-                    <i class="fas fa-hands-wash"></i> Hand Hygiene
-                </button>
-                <button class="nav-btn" data-module="reports">
-                    <i class="fas fa-chart-bar"></i> Reports
-                </button>
-            </nav>
-            <div class="header-info">
-                <span class="current-time" id="currentTime"></span>
-                <div class="alert-indicator" id="alertIndicator">
-                    <i class="fas fa-bell"></i>
-                    <span class="alert-count">2</span>
-                </div>
-            </div>
+      <div class="header-content">
+        <div class="topbar-search">
+          <i class="fas fa-magnifying-glass"></i>
+          <input class="search-input" type="text" placeholder="Search patient, test, zone..." />
         </div>
+        <div class="header-info">
+          <span class="current-time" id="currentTime"></span>
+          <div class="alert-indicator" id="alertIndicator">
+            <i class="fas fa-bell"></i>
+            <span class="alert-count">2</span>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <main class="app-main">
+    <div class="content-area">
+      <main class="app-main">
         <div class="module active" id="dashboard">
-            <div class="module-header">
-                <h2><i class="fas fa-tachometer-alt"></i> System Overview Dashboard</h2>
-                <p class="module-subtitle">Real-time monitoring of MDR/XDR infection control metrics</p>
+          <div class="module-header">
+            <h2><i class="fas fa-gauge"></i> System Overview Dashboard</h2>
+            <p class="module-subtitle">Real-time monitoring of MDR/XDR infection control metrics</p>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="metric-card critical">
+              <div class="metric-icon"><i class="fas fa-skull-crossbones"></i></div>
+              <div class="metric-content">
+                <h3>XDR Cases</h3>
+                <span class="metric-value">2</span>
+                <span class="metric-label">Extensively Drug-Resistant</span>
+              </div>
             </div>
 
-            <div class="dashboard-grid">
-                <div class="metric-card critical">
-                    <div class="metric-icon"><i class="fas fa-skull-crossbones"></i></div>
-                    <div class="metric-content">
-                        <h3>XDR Cases</h3>
-                        <span class="metric-value">2</span>
-                        <span class="metric-label">Extensively Drug-Resistant</span>
-                    </div>
-                </div>
-
-                <div class="metric-card high">
-                    <div class="metric-icon"><i class="fas fa-virus"></i></div>
-                    <div class="metric-content">
-                        <h3>MDR Cases</h3>
-                        <span class="metric-value">5</span>
-                        <span class="metric-label">Multi Drug-Resistant</span>
-                    </div>
-                </div>
-
-                <div class="metric-card medium">
-                    <div class="metric-icon"><i class="fas fa-user-injured"></i></div>
-                    <div class="metric-content">
-                        <h3>High Risk Patients</h3>
-                        <span class="metric-value">12</span>
-                        <span class="metric-label">Requiring Monitoring</span>
-                    </div>
-                </div>
-
-                <div class="metric-card low">
-                    <div class="metric-icon"><i class="fas fa-vial"></i></div>
-                    <div class="metric-content">
-                        <h3>Active Tests</h3>
-                        <span class="metric-value">8</span>
-                        <span class="metric-label">CBNAAT Processing</span>
-                    </div>
-                </div>
-
-                <div class="chart-container">
-                    <h3>Patient Risk Distribution</h3>
-                    <canvas id="riskDistributionChart"></canvas>
-                </div>
-
-                <div class="recent-alerts">
-                    <h3>Recent Alerts</h3>
-                    <div class="alert-list">
-                        <div class="alert-item xdr-alert">
-                            <i class="fas fa-skull-crossbones"></i>
-                            <div class="alert-content">
-                                <strong>XDR DETECTED</strong>
-                                <p>Patient P003 - Extensively Drug-Resistant TB</p>
-                                <small>2 minutes ago</small>
-                            </div>
-                        </div>
-                        <div class="alert-item critical-alert">
-                            <i class="fas fa-exclamation-circle"></i>
-                            <div class="alert-content">
-                                <strong>Critical Risk Score</strong>
-                                <p>Patient P001 - Risk Score: 28</p>
-                                <small>15 minutes ago</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="hospital-status">
-                    <h3>Hospital Zone Status</h3>
-                    <div class="zone-list">
-                        <div class="zone-item xdr-zone">
-                            <span class="zone-name">Isolation Unit</span>
-                            <span class="zone-status">XDR Present</span>
-                        </div>
-                        <div class="zone-item high-zone">
-                            <span class="zone-name">ICU</span>
-                            <span class="zone-status">High Risk</span>
-                        </div>
-                        <div class="zone-item medium-zone">
-                            <span class="zone-name">General Ward</span>
-                            <span class="zone-status">Medium Risk</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="metric-card high">
+              <div class="metric-icon"><i class="fas fa-virus"></i></div>
+              <div class="metric-content">
+                <h3>MDR Cases</h3>
+                <span class="metric-value">5</span>
+                <span class="metric-label">Multi Drug-Resistant</span>
+              </div>
             </div>
+
+            <div class="metric-card medium">
+              <div class="metric-icon"><i class="fas fa-user-injured"></i></div>
+              <div class="metric-content">
+                <h3>High Risk Patients</h3>
+                <span class="metric-value">12</span>
+                <span class="metric-label">Requiring Monitoring</span>
+              </div>
+            </div>
+
+            <div class="metric-card low">
+              <div class="metric-icon"><i class="fas fa-vial"></i></div>
+              <div class="metric-content">
+                <h3>Active Tests</h3>
+                <span class="metric-value">8</span>
+                <span class="metric-label">CBNAAT Processing</span>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <h3>Patient Activity</h3>
+              <canvas id="riskDistributionChart"></canvas>
+            </div>
+
+            <div class="recent-alerts">
+              <h3>Reports</h3>
+              <div class="alert-list">
+                <div class="alert-item xdr-alert">
+                  <i class="fas fa-circle-info"></i>
+                  <div class="alert-content">
+                    <strong>Elevator breakdown</strong>
+                    <p>There was a breakdown in the elevator on the first floor</p>
+                    <small>08/27/2025</small>
+                  </div>
+                </div>
+                <div class="alert-item critical-alert">
+                  <i class="fas fa-circle-info"></i>
+                  <div class="alert-content">
+                    <strong>Ward maintenance</strong>
+                    <p>Scheduled maintenance in Isolation Unit</p>
+                    <small>Today</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hospital-status">
+              <h3>Hospital Zone Status</h3>
+              <div class="zone-list">
+                <div class="zone-item xdr-zone">
+                  <span class="zone-name">Isolation Unit</span>
+                  <span class="zone-status">XDR Present</span>
+                </div>
+                <div class="zone-item high-zone">
+                  <span class="zone-name">ICU</span>
+                  <span class="zone-status">High Risk</span>
+                </div>
+                <div class="zone-item medium-zone">
+                  <span class="zone-name">General Ward</span>
+                  <span class="zone-status">Medium Risk</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="module" id="risk-assessment">
-            <div class="module-header">
-                <h2><i class="fas fa-clipboard-check"></i> MDR/XDR Risk Assessment</h2>
-                <p class="module-subtitle">Comprehensive patient risk evaluation with XDR progression analysis</p>
+          <div class="module-header">
+            <h2><i class="fas fa-clipboard-check"></i> MDR/XDR Risk Assessment</h2>
+            <p class="module-subtitle">Comprehensive patient risk evaluation with XDR progression analysis</p>
+          </div>
+
+          <div class="assessment-container">
+            <div class="patient-search">
+              <h3>Patient Selection</h3>
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="patientSearch" placeholder="Search Patient ID or Name...">
+              </div>
+              <div class="patient-list" id="patientList"></div>
             </div>
 
-            <div class="assessment-container">
-                <div class="patient-search">
-                    <h3>Patient Selection</h3>
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" id="patientSearch" placeholder="Search Patient ID or Name...">
-                    </div>
-                    <div class="patient-list" id="patientList"></div>
+            <div class="risk-form">
+              <h3>Risk Factors Assessment</h3>
+              <div class="factors-grid">
+                <div class="factor-group">
+                  <label>Age Group</label>
+                  <select id="age">
+                    <option value="0">18-45 years</option>
+                    <option value="1">45-65 years</option>
+                    <option value="2">65+ years</option>
+                    <option value="3">Pediatric (<18)</option>
+                  </select>
                 </div>
-
-                <div class="risk-form">
-                    <h3>Risk Factors Assessment</h3>
-                    <div class="factors-grid">
-                        <div class="factor-group">
-                            <label>Age Group</label>
-                            <select id="age">
-                                <option value="0">18-45 years</option>
-                                <option value="1">45-65 years</option>
-                                <option value="2">65+ years</option>
-                                <option value="3">Pediatric (<18)</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Immunity Status</label>
-                            <select id="immunity">
-                                <option value="0">Normal</option>
-                                <option value="1">Mildly Compromised</option>
-                                <option value="2">Moderately Compromised</option>
-                                <option value="3">Severely Immunocompromised</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Living Locality</label>
-                            <select id="locality">
-                                <option value="0">Low TB Prevalence</option>
-                                <option value="1">Medium TB Prevalence</option>
-                                <option value="2">High TB Prevalence</option>
-                                <option value="3">Known MDR/XDR Endemic Area</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Nutrition Status</label>
-                            <select id="nutrition">
-                                <option value="0">Normal BMI (18.5-25)</option>
-                                <option value="1">Underweight (BMI <18.5)</option>
-                                <option value="2">Severe Malnutrition</option>
-                                <option value="3">Cachexia</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>ICU Stay Duration</label>
-                            <select id="icuDays">
-                                <option value="0">No ICU Stay</option>
-                                <option value="1">1-3 days</option>
-                                <option value="2">4-7 days</option>
-                                <option value="3">7+ days</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Previous MDR/XDR History</label>
-                            <select id="mdrHistory">
-                                <option value="0">No History</option>
-                                <option value="1">Previous MDR Exposure</option>
-                                <option value="2">Previous MDR Treatment</option>
-                                <option value="3">Previous XDR History</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Antibiotic Resistance Profile</label>
-                            <select id="antibiotics">
-                                <option value="0">No Known Resistance</option>
-                                <option value="1">Single Drug Resistance</option>
-                                <option value="2">Multiple Drug Resistance</option>
-                                <option value="3">Extensive Drug Resistance</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>SAPS II Score</label>
-                            <select id="sapsScore">
-                                <option value="0">0-29 (Low)</option>
-                                <option value="1">30-39 (Medium)</option>
-                                <option value="2">40-49 (High)</option>
-                                <option value="3">50+ (Very High)</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>General Surgery Ward Visits</label>
-                            <select id="surgeryVisits">
-                                <option value="0">None</option>
-                                <option value="1">1 visit</option>
-                                <option value="2">2-3 visits</option>
-                                <option value="3">4+ visits</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Antibiotic Episodes</label>
-                            <select id="antibioticEpisodes">
-                                <option value="0">None</option>
-                                <option value="1">1-2 episodes</option>
-                                <option value="2">3-4 episodes</option>
-                                <option value="3">5+ episodes</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Previous Comorbidities</label>
-                            <select id="prevComorbidities">
-                                <option value="0">None</option>
-                                <option value="1">Mild</option>
-                                <option value="2">Moderate</option>
-                                <option value="3">Severe</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Current Comorbidities</label>
-                            <select id="currComorbidities">
-                                <option value="0">None</option>
-                                <option value="1">Mild</option>
-                                <option value="2">Moderate</option>
-                                <option value="3">Severe</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Hospital Stay Duration</label>
-                            <select id="hospitalStay">
-                                <option value="0">0-3 days</option>
-                                <option value="1">4-7 days</option>
-                                <option value="2">8-14 days</option>
-                                <option value="3">15+ days</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Prior Ventilator History</label>
-                            <select id="ventilatorHistory">
-                                <option value="0">None</option>
-                                <option value="1">Brief</option>
-                                <option value="2">Moderate</option>
-                                <option value="3">Prolonged</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>Prior Catheter History</label>
-                            <select id="catheterHistory">
-                                <option value="0">None</option>
-                                <option value="1">Brief</option>
-                                <option value="2">Moderate</option>
-                                <option value="3">Prolonged</option>
-                            </select>
-                        </div>
-                        <div class="factor-group">
-                            <label>APACHE II Score</label>
-                            <select id="apacheScore">
-                                <option value="0">0-9 (Low)</option>
-                                <option value="1">10-19 (Medium)</option>
-                                <option value="2">20-29 (High)</option>
-                                <option value="3">30+ (Very High)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <button class="btn-primary" onclick="calculateRisk()">
-                        <i class="fas fa-calculator"></i> Calculate Risk Score
-                    </button>
+                <div class="factor-group">
+                  <label>Immunity Status</label>
+                  <select id="immunity">
+                    <option value="0">Normal</option>
+                    <option value="1">Mildly Compromised</option>
+                    <option value="2">Moderately Compromised</option>
+                    <option value="3">Severely Immunocompromised</option>
+                  </select>
                 </div>
-
-                <div class="risk-result">
-                    <h3>Risk Assessment Result</h3>
-                    <div class="score-display" id="scoreDisplay">
-                        <div class="score-circle">
-                            <span class="score-value" id="scoreValue">0</span>
-                            <span class="score-max">/30</span>
-                        </div>
-                        <div class="risk-level" id="riskLevel">Low Risk</div>
-                        <div class="xdr-progression is-hidden" id="xdrProgression">
-                            <i class="fas fa-skull-crossbones"></i>
-                            <span>HIGH XDR PROGRESSION RISK</span>
-                        </div>
-                    </div>
-
-                    <div class="risk-recommendations" id="riskRecommendations"></div>
+                <div class="factor-group">
+                  <label>Living Locality</label>
+                  <select id="locality">
+                    <option value="0">Low TB Prevalence</option>
+                    <option value="1">Medium TB Prevalence</option>
+                    <option value="2">High TB Prevalence</option>
+                    <option value="3">Known MDR/XDR Endemic Area</option>
+                  </select>
                 </div>
+                <div class="factor-group">
+                  <label>Nutrition Status</label>
+                  <select id="nutrition">
+                    <option value="0">Normal BMI (18.5-25)</option>
+                    <option value="1">Underweight (BMI <18.5)</option>
+                    <option value="2">Severe Malnutrition</option>
+                    <option value="3">Cachexia</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>ICU Stay Duration</label>
+                  <select id="icuDays">
+                    <option value="0">No ICU Stay</option>
+                    <option value="1">1-3 days</option>
+                    <option value="2">4-7 days</option>
+                    <option value="3">7+ days</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>Previous MDR/XDR History</label>
+                  <select id="mdrHistory">
+                    <option value="0">No History</option>
+                    <option value="1">Previous MDR Exposure</option>
+                    <option value="2">Previous MDR Treatment</option>
+                    <option value="3">Previous XDR History</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>Antibiotic Resistance Profile</label>
+                  <select id="antibiotics">
+                    <option value="0">No Known Resistance</option>
+                    <option value="1">Single Drug Resistance</option>
+                    <option value="2">Multiple Drug Resistance</option>
+                    <option value="3">Extensive Drug Resistance</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>SAPS II Score</label>
+                  <select id="sapsScore">
+                    <option value="0">0-29 (Low)</option>
+                    <option value="1">30-39 (Medium)</option>
+                    <option value="2">40-49 (High)</option>
+                    <option value="3">50+ (Very High)</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>General Surgery Ward Visits</label>
+                  <select id="surgeryVisits">
+                    <option value="0">None</option>
+                    <option value="1">1 visit</option>
+                    <option value="2">2-3 visits</option>
+                    <option value="3">4+ visits</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>Antibiotic Episodes</label>
+                  <select id="antibioticEpisodes">
+                    <option value="0">None</option>
+                    <option value="1">1-2 episodes</option>
+                    <option value="2">3-4 episodes</option>
+                    <option value="3">5+ episodes</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>Previous Comorbidities</label>
+                  <select id="prevComorbidities">
+                    <option value="0">None</option>
+                    <option value="1">Mild</option>
+                    <option value="2">Moderate</option>
+                    <option value="3">Severe</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>Current Comorbidities</label>
+                  <select id="currComorbidities">
+                    <option value="0">None</option>
+                    <option value="1">Mild</option>
+                    <option value="2">Moderate</option>
+                    <option value="3">Severe</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>Hospital Stay Duration</label>
+                  <select id="hospitalStay">
+                    <option value="0">0-3 days</option>
+                    <option value="1">4-7 days</option>
+                    <option value="2">8-14 days</option>
+                    <option value="3">15+ days</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>Prior Ventilator History</label>
+                  <select id="ventilatorHistory">
+                    <option value="0">None</option>
+                    <option value="1">Brief</option>
+                    <option value="2">Moderate</option>
+                    <option value="3">Prolonged</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>Prior Catheter History</label>
+                  <select id="catheterHistory">
+                    <option value="0">None</option>
+                    <option value="1">Brief</option>
+                    <option value="2">Moderate</option>
+                    <option value="3">Prolonged</option>
+                  </select>
+                </div>
+                <div class="factor-group">
+                  <label>APACHE II Score</label>
+                  <select id="apacheScore">
+                    <option value="0">0-9 (Low)</option>
+                    <option value="1">10-19 (Medium)</option>
+                    <option value="2">20-29 (High)</option>
+                    <option value="3">30+ (Very High)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="btn-primary" onclick="calculateRisk()">
+                <i class="fas fa-calculator"></i> Calculate Risk Score
+              </button>
             </div>
+
+            <div class="risk-result">
+              <h3>Risk Assessment Result</h3>
+              <div class="score-display" id="scoreDisplay">
+                <div class="score-circle">
+                  <span class="score-value" id="scoreValue">0</span>
+                  <span class="score-max">/30</span>
+                </div>
+                <div class="risk-level" id="riskLevel">Low Risk</div>
+                <div class="xdr-progression is-hidden" id="xdrProgression">
+                  <i class="fas fa-skull-crossbones"></i>
+                  <span>HIGH XDR PROGRESSION RISK</span>
+                </div>
+              </div>
+
+              <div class="risk-recommendations" id="riskRecommendations"></div>
+            </div>
+          </div>
         </div>
 
         <div class="module" id="cbnaat">
-            <div class="module-header">
-                <h2><i class="fas fa-vial"></i> CBNAAT Testing Dashboard</h2>
-                <p class="module-subtitle">90-minute rapid molecular testing with MDR/XDR detection</p>
+          <div class="module-header">
+            <h2><i class="fas fa-vial"></i> CBNAAT Testing Dashboard</h2>
+            <p class="module-subtitle">90-minute rapid molecular testing with MDR/XDR detection</p>
+          </div>
+
+          <div class="cbnaat-container">
+            <div class="test-controls">
+              <button class="btn-primary" onclick="startNewTest()">
+                <i class="fas fa-plus"></i> Start New Test
+              </button>
+              <button class="btn-secondary" onclick="refreshTests()">
+                <i class="fas fa-refresh"></i> Refresh
+              </button>
             </div>
 
-            <div class="cbnaat-container">
-                <div class="test-controls">
-                    <button class="btn-primary" onclick="startNewTest()">
-                        <i class="fas fa-plus"></i> Start New Test
-                    </button>
-                    <button class="btn-secondary" onclick="refreshTests()">
-                        <i class="fas fa-refresh"></i> Refresh
-                    </button>
-                </div>
+            <div class="tests-grid" id="testsGrid"></div>
 
-                <div class="tests-grid" id="testsGrid"></div>
-
-                <div class="test-history">
-                    <h3>Recent Test Results</h3>
-                    <div class="history-table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Test ID</th>
-                                    <th>Patient</th>
-                                    <th>Result</th>
-                                    <th>Resistance Type</th>
-                                    <th>Completed</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="testHistoryBody">
-                                <tr>
-                                    <td>T002</td>
-                                    <td>P003 - Robert Johnson</td>
-                                    <td><span class="status-positive">Positive</span></td>
-                                    <td><span class="xdr-badge">XDR</span></td>
-                                    <td>2 hours ago</td>
-                                    <td>
-                                        <button class="btn-small" onclick="viewTestDetails('T002')">
-                                            <i class="fas fa-eye"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>T001</td>
-                                    <td>P001 - John Doe</td>
-                                    <td><span class="status-positive">Positive</span></td>
-                                    <td><span class="mdr-badge">MDR</span></td>
-                                    <td>4 hours ago</td>
-                                    <td>
-                                        <button class="btn-small" onclick="viewTestDetails('T001')">
-                                            <i class="fas fa-eye"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+            <div class="test-history">
+              <h3>Recent Test Results</h3>
+              <div class="history-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Test ID</th>
+                      <th>Patient</th>
+                      <th>Result</th>
+                      <th>Resistance Type</th>
+                      <th>Completed</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="testHistoryBody">
+                    <tr>
+                      <td>T002</td>
+                      <td>P003 - Robert Johnson</td>
+                      <td><span class="status-positive">Positive</span></td>
+                      <td><span class="xdr-badge">XDR</span></td>
+                      <td>2 hours ago</td>
+                      <td>
+                        <button class="btn-small" onclick="viewTestDetails('T002')">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>T001</td>
+                      <td>P001 - John Doe</td>
+                      <td><span class="status-positive">Positive</span></td>
+                      <td><span class="mdr-badge">MDR</span></td>
+                      <td>4 hours ago</td>
+                      <td>
+                        <button class="btn-small" onclick="viewTestDetails('T001')">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
+          </div>
         </div>
+
         <div class="module" id="contact-tracing">
-            <div class="module-header">
-                <h2><i class="fas fa-project-diagram"></i> RFID Contact Tracing</h2>
-                <p class="module-subtitle">Inferred close contacts by ward</p>
-            </div>
-            <div class="hospital-status" id="contactNetwork">
-                <div class="alert-list" id="contactList"></div>
-            </div>
+          <div class="module-header">
+            <h2><i class="fas fa-project-diagram"></i> RFID Contact Tracing</h2>
+            <p class="module-subtitle">Inferred close contacts by ward</p>
+          </div>
+          <div class="hospital-status" id="contactNetwork">
+            <div class="alert-list" id="contactList"></div>
+          </div>
         </div>
 
         <div class="module" id="heat-map">
-            <div class="module-header">
-                <h2><i class="fas fa-map-marked-alt"></i> Hospital Heat Map</h2>
-                <p class="module-subtitle">Infection hotspot visualization with playback</p>
-            </div>
-            <div class="heatmap-controls">
-                <button class="btn-secondary" id="heatPlayBtn"><i class="fas fa-play"></i> Play</button>
-                <button class="btn-secondary" id="heatPauseBtn"><i class="fas fa-pause"></i> Pause</button>
-                <input type="range" id="heatTimeline" min="0" max="24" value="14" />
-                <span class="timeline-time" id="heatTimeLabel">14:00</span>
-            </div>
-            <div class="heatmap-container">
-                <img class="heatmap-image" alt="Hospital layout" src="https://cdn.builder.io/api/v1/image/assets%2Fe8d44dbf767e408ba3471eaab1ad22ad%2F4f88bff21bd8477f8ff7f1cf8aa6c3af?format=webp&width=800" />
-                <div class="heat-overlay" id="heatOverlay"></div>
-            </div>
-            <div class="hospital-status">
-                <div class="zone-list" id="heatMapGrid"></div>
-            </div>
+          <div class="module-header">
+            <h2><i class="fas fa-map-marked-alt"></i> Hospital Heat Map</h2>
+            <p class="module-subtitle">Infection hotspot visualization with playback</p>
+          </div>
+          <div class="heatmap-controls">
+            <button class="btn-secondary" id="heatPlayBtn"><i class="fas fa-play"></i> Play</button>
+            <button class="btn-secondary" id="heatPauseBtn"><i class="fas fa-pause"></i> Pause</button>
+            <input type="range" id="heatTimeline" min="0" max="24" value="14" />
+            <span class="timeline-time" id="heatTimeLabel">14:00</span>
+          </div>
+          <div class="heatmap-container">
+            <img class="heatmap-image" alt="Hospital layout" src="https://cdn.builder.io/api/v1/image/assets%2Fe8d44dbf767e408ba3471eaab1ad22ad%2F4f88bff21bd8477f8ff7f1cf8aa6c3af?format=webp&width=800" />
+            <div class="heat-overlay" id="heatOverlay"></div>
+          </div>
+          <div class="hospital-status">
+            <div class="zone-list" id="heatMapGrid"></div>
+          </div>
         </div>
 
         <div class="module" id="alerts">
-            <div class="module-header">
-                <h2><i class="fas fa-exclamation-triangle"></i> Alerts Center</h2>
-                <p class="module-subtitle">Acknowledge and track alerts</p>
-            </div>
-            <div class="recent-alerts">
-                <div class="alert-list" id="alertsList"></div>
-            </div>
+          <div class="module-header">
+            <h2><i class="fas fa-exclamation-triangle"></i> Alerts Center</h2>
+            <p class="module-subtitle">Acknowledge and track alerts</p>
+          </div>
+          <div class="recent-alerts">
+            <div class="alert-list" id="alertsList"></div>
+          </div>
         </div>
 
         <div class="module" id="hygiene">
-            <div class="module-header">
-                <h2><i class="fas fa-hands-wash"></i> Hand Hygiene Compliance</h2>
-                <p class="module-subtitle">Department compliance overview</p>
+          <div class="module-header">
+            <h2><i class="fas fa-hands-wash"></i> Hand Hygiene Compliance</h2>
+            <p class="module-subtitle">Department compliance overview</p>
+          </div>
+          <div class="test-history">
+            <div class="history-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Department</th>
+                    <th>Compliance</th>
+                    <th>Priority</th>
+                  </tr>
+                </thead>
+                <tbody id="hygieneTableBody"></tbody>
+              </table>
             </div>
-            <div class="test-history">
-                <div class="history-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Department</th>
-                                <th>Compliance</th>
-                                <th>Priority</th>
-                            </tr>
-                        </thead>
-                        <tbody id="hygieneTableBody"></tbody>
-                    </table>
-                </div>
-            </div>
+          </div>
         </div>
 
         <div class="module" id="reports">
-            <div class="module-header">
-                <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
-                <p class="module-subtitle">Comprehensive infection control reporting</p>
+          <div class="module-header">
+            <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+            <p class="module-subtitle">Comprehensive infection control reporting</p>
+          </div>
+          <div class="reports-controls">
+            <select id="reportType">
+              <option value="daily">Daily Report</option>
+              <option value="weekly">Weekly Report</option>
+              <option value="monthly">Monthly Report</option>
+            </select>
+            <input type="date" id="reportDate" />
+            <button class="btn-primary" onclick="generateReport()"><i class="fas fa-file"></i> Generate Report</button>
+            <button class="btn-secondary" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export PDF</button>
+          </div>
+          <div class="reports-summary">
+            <div class="metric-card">
+              <div class="metric-content">
+                <h3>Total Risk Assessments</h3>
+                <span class="metric-value" id="raCount">0</span>
+              </div>
             </div>
-            <div class="reports-controls">
-                <select id="reportType">
-                    <option value="daily">Daily Report</option>
-                    <option value="weekly">Weekly Report</option>
-                    <option value="monthly">Monthly Report</option>
-                </select>
-                <input type="date" id="reportDate" />
-                <button class="btn-primary" onclick="generateReport()"><i class="fas fa-file"></i> Generate Report</button>
-                <button class="btn-secondary" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export PDF</button>
+            <div class="metric-card">
+              <div class="metric-content">
+                <h3>CBNAAT Tests Completed</h3>
+                <span class="metric-value" id="cbnaatCount">0</span>
+              </div>
             </div>
-            <div class="reports-summary">
-                <div class="metric-card">
-                    <div class="metric-content">
-                        <h3>Total Risk Assessments</h3>
-                        <span class="metric-value" id="raCount">0</span>
-                    </div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-content">
-                        <h3>CBNAAT Tests Completed</h3>
-                        <span class="metric-value" id="cbnaatCount">0</span>
-                    </div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-content">
-                        <h3>MDR Cases Detected</h3>
-                        <span class="metric-value" id="mdrDetected">0</span>
-                    </div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-content">
-                        <h3>Average Hygiene Compliance</h3>
-                        <span class="metric-value" id="hygieneAvg">0%</span>
-                    </div>
-                </div>
+            <div class="metric-card">
+              <div class="metric-content">
+                <h3>MDR Cases Detected</h3>
+                <span class="metric-value" id="mdrDetected">0</span>
+              </div>
             </div>
-            <div class="chart-container">
-                <h3>Weekly Trends</h3>
-                <canvas id="reportTrendChart"></canvas>
+            <div class="metric-card">
+              <div class="metric-content">
+                <h3>Average Hygiene Compliance</h3>
+                <span class="metric-value" id="hygieneAvg">0%</span>
+              </div>
             </div>
-            <div class="report-design-preview">
-                <img alt="Reports design" src="https://cdn.builder.io/api/v1/image/assets%2Fe8d44dbf767e408ba3471eaab1ad22ad%2Fbdbe3d5067c7474292470ae6a97261ed?format=webp&width=800" />
-            </div>
+          </div>
+          <div class="chart-container">
+            <h3>Weekly Trends</h3>
+            <canvas id="reportTrendChart"></canvas>
+          </div>
+          <div class="report-design-preview">
+            <img alt="Reports design" src="https://cdn.builder.io/api/v1/image/assets%2Fe8d44dbf767e408ba3471eaab1ad22ad%2Fbdbe3d5067c7474292470ae6a97261ed?format=webp&width=800" />
+          </div>
         </div>
-    </main>
+      </main>
+
+      <aside class="right-panel">
+        <div class="panel-card">
+          <h3>August 2025</h3>
+          <input class="calendar-input" type="date" />
+        </div>
+        <div class="panel-card">
+          <h3>Doctor's appointment</h3>
+          <div class="appointments-list">
+            <div class="appointment-item">
+              <div class="appointment-icon"><i class="fas fa-heart-pulse"></i></div>
+              <div class="appointment-info">
+                <strong>Heart Surgeon</strong>
+                <div>01:40 PM - 5:41 PM • Dr. Viktor Doe</div>
+              </div>
+            </div>
+            <div class="appointment-item">
+              <div class="appointment-icon"><i class="fas fa-brain"></i></div>
+              <div class="appointment-info">
+                <strong>Neurologist</strong>
+                <div>03:00 PM • Dr. Mikel White</div>
+              </div>
+            </div>
+            <div class="appointment-item">
+              <div class="appointment-icon"><i class="fas fa-user-doctor"></i></div>
+              <div class="appointment-info">
+                <strong>Pediatrician</strong>
+                <div>05:30 PM • Dr. Jane Rice</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
         `;
       }
       await import('../app.js');
