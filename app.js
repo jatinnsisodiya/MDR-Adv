@@ -131,6 +131,10 @@ class MDRXDRSystem {
             {department: "Emergency", hygieneCompliance: 78, priority: "Low"}
         ];
 
+        // Reporting stats storage
+        this.reportStats = { raByDate: {}, testsCompletedByDate: {}, alertsByDate: {} };
+        this.currentReportMonth = new Date();
+
         this.riskFactors = {
             age: 0, immunity: 0, locality: 0, nutrition: 0,
             icuDays: 0, mdrHistory: 0, antibiotics: 0, sapsScore: 0
