@@ -508,6 +508,18 @@ export default function Home() {
               </div>
             </div>
           </div>
+          <div class="reports-calendar">
+            <div class="reports-cal-header">
+              <button class="cal-btn" id="repPrevBtn"><i class="fas fa-chevron-left"></i></button>
+              <div class="reports-cal-month" id="repMonthLabel"></div>
+              <button class="cal-btn" id="repNextBtn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="reports-cal-weekdays">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="reports-cal-grid" id="reportsCalendar"></div>
+          </div>
+
           <div class="chart-container">
             <h3>Weekly Trends</h3>
             <canvas id="reportTrendChart"></canvas>
