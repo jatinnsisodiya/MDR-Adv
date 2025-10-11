@@ -816,6 +816,23 @@ body {
 .appointment-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 0.5rem; background: linear-gradient(135deg, #0ea5e9, #10b981); color: #fff; }
 .appointment-info { font-size: 0.9rem; }
 
+/* Reports calendar */
+.reports-calendar { background: var(--color-surface); padding: 1rem; border-radius: 0.75rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.reports-cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+.reports-cal-month { font-weight: 700; }
+.cal-nav { display: flex; gap: 0.5rem; }
+.cal-btn { border: 2px solid var(--color-border); background: var(--color-surface); border-radius: 0.5rem; padding: 0.25rem 0.5rem; cursor: pointer; }
+.reports-cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem; margin-bottom: 0.25rem; color: var(--color-text-secondary); font-size: 0.8rem; text-align: center; }
+.reports-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.25rem; }
+.cal-day { background: var(--color-background); border: 1px solid var(--color-border); border-radius: 0.5rem; min-height: 84px; padding: 0.5rem; position: relative; }
+.cal-day.outside { opacity: 0.5; }
+.cal-date { position: absolute; top: 6px; right: 8px; font-size: 0.8rem; color: var(--color-text-secondary); }
+.cal-metrics { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 1rem; }
+.badge { display: inline-flex; align-items: center; gap: 0.25rem; width: fit-content; border-radius: 999px; padding: 0.15rem 0.5rem; font-size: 0.75rem; }
+.badge.ra { background: rgba(14,165,233,0.15); color: #0ea5e9; }
+.badge.tests { background: rgba(16,185,129,0.15); color: #10b981; }
+.badge.alerts { background: rgba(244,67,54,0.12); color: var(--color-high); }
+
 @media (max-width: 1200px) {
   .content-area { grid-template-columns: 1fr; padding: 0 1rem; }
   .right-panel { position: relative; top: 0; height: auto; }
