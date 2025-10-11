@@ -325,7 +325,7 @@ export default function Home() {
                             <span class="score-max">/30</span>
                         </div>
                         <div class="risk-level" id="riskLevel">Low Risk</div>
-                        <div class="xdr-progression" id="xdrProgression" style="display: none;">
+                        <div class="xdr-progression is-hidden" id="xdrProgression">
                             <i class="fas fa-skull-crossbones"></i>
                             <span>HIGH XDR PROGRESSION RISK</span>
                         </div>
