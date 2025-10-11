@@ -1054,6 +1054,8 @@ class MDRXDRSystem {
 // Global functions for UI interactions
 function calculateRisk() {
     window.mdrSystem.updateRiskCalculation();
+    window.mdrSystem.recordRiskAssessment(new Date());
+    if (window.mdrSystem.currentModule === 'reports') window.mdrSystem.loadReports();
 }
 
 function selectPatient(patientId) {
