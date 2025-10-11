@@ -37,7 +37,7 @@ body {
 
 /* Header Styles */
 .app-header {
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
   color: white;
   padding: 1rem 0;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
@@ -491,7 +491,7 @@ body {
 
 .search-box input:focus {
   outline: none;
-  border-color: #2a5298;
+  border-color: #0ea5e9;
 }
 
 .risk-form {
@@ -533,7 +533,7 @@ body {
 
 .factor-group select:focus {
   outline: none;
-  border-color: #2a5298;
+  border-color: #0ea5e9;
 }
 
 /* Risk Result */
@@ -630,7 +630,7 @@ body {
 
 /* Buttons */
 .btn-primary {
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
   color: white;
   border: none;
   padding: 0.75rem 1.5rem;
@@ -813,7 +813,7 @@ body {
 .calendar-input { width: 100%; padding: 0.5rem 0.75rem; border: 2px solid var(--color-border); border-radius: 0.5rem; background: var(--color-surface); }
 .appointments-list { display: flex; flex-direction: column; gap: 0.75rem; }
 .appointment-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 0.5rem; background: var(--color-background); }
-.appointment-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 0.5rem; background: linear-gradient(135deg, #1e3c72, #2a5298); color: #fff; }
+.appointment-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 0.5rem; background: linear-gradient(135deg, #0ea5e9, #10b981); color: #fff; }
 .appointment-info { font-size: 0.9rem; }
 
 @media (max-width: 1200px) {
